@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>La Ruota di Natale di Giulia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        pine: {
+                            950: '#061c14',
+                            900: '#0b2e21',
+                            800: '#124230',
+                        },
+                        crimson: {
+                            600: '#c81d25',
+                            700: '#9e141b',
+                            800: '#780c12',
+                        },
+                        gold: {
+                            300: '#fde08d',
+                            400: '#f5c451',
+                            500: '#d49b27',
+                            600: '#aa7714',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3.8s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.4s infinite',
+                        'aurora': 'auroraWave 12s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-7px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 22px rgba(245, 196, 81, 0.45), 0 8px 25px rgba(200, 29, 37, 0.5)' },
+                            '50%': { boxShadow: '0 0 38px rgba(245, 196, 81, 0.85), 0 12px 35px rgba(200, 29, 37, 0.7)' },
+                        },
+                        auroraWave: {
+                            '0%': { transform: 'translateX(-5%) skewX(-3deg) scaleY(1)', opacity: '0.35' },
+                            '100%': { transform: 'translateX(5%) skewX(3deg) scaleY(1.12)', opacity: '0.58' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Cielo notturno invernale profondo */
+        body {
+            background: linear-gradient(180deg, #040b1a 0%, #091b33 36%, #0d2b3e 68%, #103538 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Effetto aurora boreale tenue nel cielo */
+        .aurora-layer {
+            background: radial-gradient(ellipse 80% 45% at 50% 22%, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.14) 45%, rgba(56, 189, 248, 0.08) 70%, transparent 100%);
+            filter: blur(26px);
+        }
+
+        /* Bagliore luna piena */
+        .moon-glow {
+            box-shadow: 0 0 35px rgba(254, 249, 195, 0.65), 0 0 80px rgba(253, 224, 141, 0.35);
+        }
+
+        /* Effetto vetro elegante */
+        .glass-card {
+            background: rgba(8, 26, 38, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 196, 81, 0.38);
+        }
+
+        /* Testo dorato sfumato */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fff3c4 0%, #f5c451 45%, #d49b27 75%, #fde08d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Bottone principale tridimensionale */
+        .btn-spin {
+            background: linear-gradient(180deg, #e0242d 0%, #9e141b 100%);
+            border: 2px solid #fde08d;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+        }
+        .btn-spin:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.08);
+        }
+        .btn-spin:active:not(:disabled) {
+            transform: translateY(2px) scale(0.97);
+        }
+        .btn-spin:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            animation: none;
+        }
+
+        /* Animazione ingresso modale */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.82) translateY(24px); }
+            70% { opacity: 1; transform: scale(1.03) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Stelle scintillanti */
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star-dot {
+            animation: twinkleStar var(--dur, 3s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Luci calde della baita */
+        @keyframes cabinGlow {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+        .cabin-window {
+            animation: cabinGlow 2.4s ease-in-out infinite;
+        }
+
+        /* Transizione fluida rivelazione ruota dall'intro */
+        #main-stage {
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .stage-hidden {
+            opacity: 0;
+            transform: scale(0.94) translateY(16px);
+            pointer-events: none;
+        }
+        .stage-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Overlay Intro Cinematica */
+        #intro-screen {
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+        #intro-screen.intro-fade-out {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        /* Sezioni che compaiono scorrendo */
+        .reveal { opacity: 0; translate: 0 28px; transition: opacity .8s ease, translate .8s ease; }
+        .reveal.shown { opacity: 1; translate: 0 0; }
+        body.intro-open { overflow: hidden; height: 100dvh; }
+
+        /* Busta e lettera finale */
+        .hand { font-family: 'Caveat', 'Segoe Print', cursive; color: #5b1014; }
+        .lights { display:flex; justify-content:space-between; width:min(100%,360px); margin-bottom:28px; border-top:2px solid #35604a; }
+        .lights i { width:11px; height:15px; border-radius:50%; background:var(--c); box-shadow:0 0 14px 3px var(--c); animation:blink 1.8s var(--d) infinite; }
+        @keyframes blink { 50% { opacity:.35; } }
+        .envelope { position:relative; width:min(100%,340px); aspect-ratio:4/3; border-radius:14px; overflow:hidden; cursor:pointer;
+            background:linear-gradient(160deg,#b3171f,#780c12); border:2px solid #fde08d; box-shadow:0 25px 60px #0009; }
+        .flap { position:absolute; inset:0 0 45% 0; background:#9e141b; clip-path:polygon(0 0,100% 0,50% 100%); filter:brightness(1.15); }
+        .seal { position:absolute; left:50%; top:55%; translate:-50% -50%; width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+            background:radial-gradient(circle at 35% 30%,#f5c451,#aa7714); box-shadow:0 4px 12px #0007; animation:beat 1.4s ease-in-out infinite; }
+        @keyframes beat { 0%,40%,100% { scale:1; } 20% { scale:1.14; } }
+        .to { position:absolute; bottom:44px; inset-inline:0; font:700 2.2rem 'Caveat','Segoe Print',cursive; color:#fff3c4; }
+        .tap { position:absolute; bottom:16px; inset-inline:0; font-size:.75rem; color:#fde08d; }
+        .letter { width:min(100%,360px); text-align:center; animation:rise .9s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes rise { from { opacity:0; transform:translateY(90px) scale(.9) rotate(-3deg); } }
+        .paper { position:relative; background:#fbf3e1; border-radius:8px; padding:28px 24px 20px; border:9px solid transparent;
+            background:linear-gradient(#fbf3e1,#fbf3e1) padding-box, repeating-linear-gradient(45deg,#c81d25 0 12px,#fbf3e1 12px 18px,#14533c 18px 30px,#fbf3e1 30px 36px) border-box;
+            box-shadow:0 25px 60px #0009; }
+        .tag { margin-top:18px; padding:14px; border:2px dashed #d49b27; border-radius:16px; background:#fffaf0; }
+        .heart-fall { position:absolute; bottom:-30px; animation:heart-up var(--t) linear var(--d) infinite; opacity:0; }
+        @keyframes heart-up { 10% { opacity:.85; } 100% { transform:translateY(-105vh) rotate(var(--r)); opacity:0; } }
+
+        /* Canvas livelli */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+        }
+        #intro-magic-canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="text-white font-sans flex flex-col justify-between items-center relative select-none">
+
+    <!-- ===================================================================== -->
+    <!-- SFONDO NATALIZIO INNEVATO MULTISTRATO (Cielo, Aurora, Luna, Montagne) -->
+    <!-- ===================================================================== -->
+    <div id="winter-backdrop" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Aurora Boreale -->
+        <div class="aurora-layer animate-aurora absolute -top-12 inset-x-0 h-2/3"></div>
+
+        <!-- Stelle scintillanti generate via JS -->
+        <div id="starfield" class="absolute inset-0"></div>
+
+        <!-- Luna Piena Luminosa -->
+        <div class="absolute top-12 right-6 sm:top-14 sm:right-16 w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-50 via-yellow-100 to-amber-200 moon-glow opacity-95">
+            <div class="w-3 h-3 rounded-full bg-amber-300/30 absolute top-3 left-4"></div>
+            <div class="w-4 h-4 rounded-full bg-amber-300/25 absolute bottom-4 right-5"></div>
+        </div>
+
+        <!-- Paesaggio Innevato SVG Multistrato -->
+        <svg class="absolute bottom-0 inset-x-0 w-full h-[52vh] sm:h-[58vh]" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e3a5f"/>
+                    <stop offset="100%" stop-color="#0f253d"/>
+                </linearGradient>
+                <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#cbe4f9"/>
+                    <stop offset="100%" stop-color="#8bb8de"/>
+                </linearGradient>
+                <linearGradient id="snowHillFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fcff"/>
+                    <stop offset="65%" stop-color="#dceefa"/>
+                    <stop offset="100%" stop-color="#b9daf2"/>
+                </linearGradient>
+                <radialGradient id="windowWarmth" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Catena montuosa lontana con cime innevate -->
+            <path d="M0,330 L160,170 L320,290 L510,130 L710,285 L920,145 L1130,275 L1310,165 L1440,260 L1440,520 L0,520 Z" fill="url(#mountainFar)"/>
+            <path d="M160,170 L118,212 L145,208 L160,225 L178,206 L202,212 Z" fill="#e2f1fc" opacity="0.75"/>
+            <path d="M510,130 L458,184 L492,178 L510,198 L532,176 L562,185 Z" fill="#e2f1fc" opacity="0.8"/>
+            <path d="M920,145 L872,192 L904,187 L920,205 L940,186 L968,194 Z" fill="#e2f1fc" opacity="0.75"/>
+            <path d="M1310,165 L1268,206 L1296,202 L1310,218 L1328,200 L1352,208 Z" fill="#e2f1fc" opacity="0.7"/>
+
+            <!-- Colline innevate intermedie -->
+            <path d="M0,340 Q360,265 740,335 T1440,310 L1440,520 L0,520 Z" fill="url(#snowHillBack)"/>
+
+            <!-- Abeti innevati sullo sfondo -->
+            <g fill="#0c2638">
+                <polygon points="85,250 45,345 125,345"/>
+                <polygon points="85,220 52,295 118,295"/>
+                <polygon points="85,195 60,255 110,255"/>
+                <polygon points="85,195 72,225 98,225" fill="#e6f4ff"/>
+
+                <polygon points="165,265 130,350 200,350"/>
+                <polygon points="165,235 138,305 192,305"/>
+                <polygon points="165,235 153,262 177,262" fill="#e6f4ff"/>
+
+                <polygon points="245,275 215,355 275,355"/>
+                <polygon points="245,250 222,310 268,310"/>
+
+                <polygon points="1220,255 1180,345 1260,345"/>
+                <polygon points="1220,225 1188,295 1252,295"/>
+                <polygon points="1220,200 1196,258 1244,258"/>
+                <polygon points="1220,200 1208,228 1232,228" fill="#e6f4ff"/>
+
+                <polygon points="1315,245 1272,348 1358,348"/>
+                <polygon points="1315,212 1280,295 1350,295"/>
+                <polygon points="1315,185 1288,250 1342,250"/>
+                <polygon points="1315,185 1302,216 1328,216" fill="#e6f4ff"/>
+
+                <polygon points="1390,270 1355,352 1425,352"/>
+            </g>
+
+            <!-- Baita Natalizia accogliente sulla collina -->
+            <g transform="translate(315, 272)">
+                <circle cx="38" cy="34" r="46" fill="url(#windowWarmth)"/>
+                <rect x="14" y="24" width="48" height="32" rx="2" fill="#3b1d14"/>
+                <polygon points="6,26 38,4 70,26" fill="#24100b"/>
+                <path d="M4,26 L38,2 L72,26 Q55,29 38,24 Q20,29 4,26 Z" fill="#ffffff"/>
+                <rect x="50" y="7" width="7" height="13" fill="#4a251a"/>
+                <rect x="22" y="32" width="11" height="11" rx="1.5" fill="#fde047" class="cabin-window"/>
+                <rect x="43" y="32" width="11" height="11" rx="1.5" fill="#fde047" class="cabin-window"/>
+                <rect x="33" y="40" width="9" height="16" rx="1" fill="#5c2d1e"/>
+            </g>
+
+            <!-- Collina innevata in primo piano -->
+            <path d="M0,375 Q420,335 720,362 T1440,350 L1440,520 L0,520 Z" fill="url(#snowHillFront)"/>
+            <path d="M0,415 Q480,385 960,412 T1440,398 L1440,520 L0,520 Z" fill="#ffffff" opacity="0.55"/>
+        </svg>
+    </div>
+
+    <!-- Canvas Neve Multistrato -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- INTRO CINEMATICA INIZIALE (Slitta di Babbo Natale + Pacco Regalo)     -->
+    <!-- ===================================================================== -->
+    <div id="intro-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-between p-6 text-center bg-slate-950/35 backdrop-blur-[2px]">
+        <!-- Canvas Scia Magica Dorata & Slitta di Babbo Natale -->
+        <canvas id="intro-magic-canvas"></canvas>
+
+        <!-- Intestazione superiore dell'intro -->
+        <div class="mt-8 sm:mt-12 z-20 transition-all duration-700" id="intro-header">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-gold-300/30 text-gold-300 text-xs font-bold tracking-[0.22em] uppercase mb-3">
+                25 Dicembre • Speciale per Te
+            </span>
+            <h2 id="intro-story-text" class="font-serif text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] max-w-md mx-auto leading-snug transition-opacity duration-500">
+                Nella notte più magica dell'anno...
+            </h2>
+        </div>
+
+        <!-- Centro: Pacco Regalo elegante che appare dopo il passaggio della slitta -->
+        <div id="intro-gift-stage" class="z-20 flex flex-col items-center justify-center opacity-0 scale-75 transition-all duration-700 pointer-events-none">
+            <div class="relative mb-5">
+                <div class="absolute -inset-4 rounded-full bg-gold-400/30 blur-2xl animate-pulse"></div>
+                <button id="open-gift-box-btn" type="button" aria-label="Apri pacco regalo" class="relative group w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-crimson-600 via-crimson-700 to-crimson-800 border-2 border-gold-300 shadow-[0_0_45px_rgba(245,196,81,0.65)] flex items-center justify-center animate-float cursor-pointer active:scale-95 transition">
+                    <!-- Fiocco e nastri dorati disegnati in SVG -->
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="32" width="52" height="36" rx="5" fill="#991b1b" stroke="#fde08d" stroke-width="2.5"/>
+                        <rect x="10" y="22" width="60" height="12" rx="4" fill="#dc2626" stroke="#fde08d" stroke-width="2.5"/>
+                        <rect x="35" y="22" width="10" height="46" fill="#f5c451"/>
+                        <path d="M40 22C32 10 18 12 22 21C24 25 34 23 40 22Z" fill="#fde08d" stroke="#aa7714" stroke-width="1.5"/>
+                        <path d="M40 22C48 10 62 12 58 21C56 25 46 23 40 22Z" fill="#fde08d" stroke="#aa7714" stroke-width="1.5"/>
+                        <circle cx="40" cy="22" r="4" fill="#fffbeb" stroke="#aa7714" stroke-width="1.5"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient drop-shadow mb-2">
+                C'è una sorpresa per Giulia!
+            </p>
+            <button id="open-surprise-btn" type="button" class="mt-2 py-3.5 px-8 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_25px_rgba(245,196,81,0.55)] hover:brightness-105 active:scale-95 transition cursor-pointer">
+                Apri la Sorpresa
+            </button>
+        </div>
+
+        <!-- Barra inferiore Intro: Pulsante discreto "Salta intro" -->
+        <div class="w-full max-w-lg flex justify-end items-center z-20 pb-2">
+            <button id="skip-intro-btn" type="button" class="px-4 py-2 rounded-full bg-slate-950/70 hover:bg-slate-900/90 backdrop-blur-md border border-white/25 text-xs font-semibold text-white/90 hover:text-gold-300 transition flex items-center gap-1.5 cursor-pointer">
+                <span>Salta intro</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas Coriandoli vittoria -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENITORE PRINCIPALE DELLA RUOTA                                    -->
+    <!-- ===================================================================== -->
+    <div id="main-stage" class="stage-hidden w-full min-h-[100dvh] flex flex-col justify-between items-center relative z-10">
+
+        <!-- Barra superiore: Controllo Audio & Rivedi Intro -->
+        <header class="w-full max-w-lg px-4 pt-4 pb-1 flex justify-between items-center z-20">
+            <div class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gold-300/95 bg-slate-950/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-gold-400/30">
+                <span>Edizione Speciale 2026</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="replay-intro-btn" type="button" title="Rivedi animazione iniziale" class="px-3 py-2 rounded-full bg-slate-950/65 backdrop-blur-md border border-gold-400/30 text-gold-300 hover:bg-slate-900 transition active:scale-95 shadow-lg text-xs font-semibold cursor-pointer">
+                    ↺ Intro
+                </button>
+                <button id="mute-btn" type="button" aria-label="Attiva o disattiva audio" class="p-2.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-gold-400/30 text-gold-300 hover:bg-slate-900 transition active:scale-95 shadow-lg cursor-pointer">
+                    <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="story" class="w-full">
+            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
+                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Ciao Giulia.</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Potevo consegnarti un pacchetto come le persone normali. Ma ormai è tardi per tirarsi indietro.</p><p class="reveal text-sm font-bold tracking-[0.2em] uppercase text-gold-300 animate-float">Scorri ↓</p>
+            </section>
+            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
+                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Prove raccolte finora</h2><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs -rotate-2">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                        <span>La vostra foto 1</span>
+                        <img src="foto1.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                    </div>
+                    <figcaption class="font-serif text-lg pt-3 pb-1">Qui sembravamo persone serie.</figcaption>
+                </figure><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs rotate-2">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                        <span>La vostra foto 2</span>
+                        <img src="foto2.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                    </div>
+                    <figcaption class="font-serif text-lg pt-3 pb-1">Qui decisamente meno.</figcaption>
+                </figure><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs -rotate-2">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                        <span>La vostra foto 3</span>
+                        <img src="foto3.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                    </div>
+                    <figcaption class="font-serif text-lg pt-3 pb-1">E questa mi piace e basta.</figcaption>
+                </figure>
+            </section>
+            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
+                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Tre cose che ho notato</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Ridi anche quando la mia battuta non lo merita.</p><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Hai un talento per scegliere cosa mangiare. Dopo venti minuti.</p><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Con te il tempo passa in fretta. Questa è seria.</p>
+            </section>
+            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
+                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Un indizio</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Tieniti libera una domenica. E porta scarpe comode.</p>
+            </section>
+            </div>
+
+        <!-- Contenuto Principale -->
+        <main id="ruota" class="w-full max-w-lg min-h-[100dvh] px-4 py-6 flex flex-col items-center justify-center z-10 text-center">
+
+            <!-- Intestazione -->
+            <div class="mb-3 sm:mb-4">
+                <p class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-gold-300 mb-1 drop-shadow">
+                    Sorpresa di Natale
+                </p>
+                <h1 id="main-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-gold-gradient drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] leading-tight ">
+                    La Ruota di Natale<br>di Giulia
+                </h1>
+                <p id="subtitle-text" class="text-sm sm:text-base text-sky-100/95 mt-2 max-w-xs sm:max-w-sm mx-auto font-normal drop-shadow">
+                    Fai girare la ruota e scopri cosa Babbo Natale ha preparato per te quest'anno!
+                </p>
+            </div>
+
+            <!-- Contenitore della Ruota con Piedistallo poggiato sulla neve -->
+            <div id="wheel-wrapper" class="relative w-[min(84vw,350px)] sm:w-[380px] aspect-square flex items-center justify-center my-1">
+                <!-- Bagliore dorato dietro la ruota -->
+                <div class="absolute inset-3 rounded-full bg-gold-400/25 blur-2xl pointer-events-none"></div>
+
+                <!-- Piedistallo natalizio sotto la ruota -->
+                <div class="absolute -bottom-3 w-36 sm:w-44 h-9 bg-gradient-to-b from-amber-700 via-amber-900 to-slate-950 rounded-t-2xl border-t-2 border-x-2 border-gold-400/70 shadow-2xl flex items-center justify-center z-0 pointer-events-none">
+                    <div class="w-24 sm:w-28 h-2 rounded-full bg-gold-400/40"></div>
+                </div>
+                <!-- Ombra del piedistallo sulla neve -->
+                <div class="absolute -bottom-4 w-48 sm:w-56 h-3 bg-sky-950/35 rounded-full blur-sm z-0 pointer-events-none"></div>
+
+                <!-- Canvas della Ruota -->
+                <canvas id="wheel-canvas" class="w-full h-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.65)] cursor-pointer relative z-10"></canvas>
+            </div>
+
+            <!-- Pulsante Azione (RIGOROSAMENTE SENZA EMOJI) -->
+            <div class="mt-6 sm:mt-8 w-full max-w-xs flex flex-col items-center">
+                <button id="spin-btn" type="button" class="btn-spin animate-pulse-glow w-full py-4 px-8 rounded-2xl font-serif font-black text-lg sm:text-xl tracking-[0.14em] text-amber-50 uppercase shadow-[0_10px_30px_rgba(168,19,26,0.65)] flex items-center justify-center cursor-pointer">
+                    <span id="spin-btn-text" class="drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">GIRA LA RUOTA</span>
+                </button>
+                <p id="status-hint" class="text-xs text-slate-900 font-bold bg-white/80 backdrop-blur-sm px-3.5 py-1 rounded-full mt-3 shadow-sm">
+                    Tocca il pulsante o la ruota per tentare la sorte
+                </p>
+            </div>
+        </main>
+
+        <!-- Footer discreto sul manto nevoso -->
+        <footer class="w-full py-2.5 text-center text-[11px] font-semibold text-slate-800/80 z-10">
+            Fatto apposta per Giulia • Buon Natale
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE VITTORIA / RIVELAZIONE REGALO                                  -->
+    <!-- ===================================================================== -->
+    <div id="win-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/90" role="dialog" aria-modal="true">
+        <div id="hearts-rain" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+        <div class="min-h-full flex flex-col items-center justify-center p-5 relative">
+            <div class="lights"><i style="--d:0.00s;--c:#fde047;margin-top:0px"></i><i style="--d:0.18s;--c:#f87171;margin-top:5px"></i><i style="--d:0.36s;--c:#6ee7b7;margin-top:9px"></i><i style="--d:0.54s;--c:#93c5fd;margin-top:12px"></i><i style="--d:0.72s;--c:#fde047;margin-top:14px"></i><i style="--d:0.90s;--c:#f87171;margin-top:15px"></i><i style="--d:1.08s;--c:#6ee7b7;margin-top:15px"></i><i style="--d:1.26s;--c:#93c5fd;margin-top:14px"></i><i style="--d:1.44s;--c:#fde047;margin-top:12px"></i><i style="--d:1.62s;--c:#f87171;margin-top:9px"></i><i style="--d:1.80s;--c:#6ee7b7;margin-top:5px"></i><i style="--d:1.98s;--c:#93c5fd;margin-top:0px"></i></div>
+
+            <button id="envelope" type="button" class="envelope modal-pop">
+                <span class="flap"></span>
+                <span class="to">Per Giulia</span>
+                <span class="seal"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="#fff3c4" aria-hidden="true"><path d="M12 21S3 14.5 3 8.5A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg></span>
+                <span class="tap">Tocca il cuore per aprire</span>
+            </button>
+
+            <div id="letter" class="letter hidden">
+                <div class="paper">
+                    <svg class="absolute -top-5 -left-3 w-20 -rotate-12" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20Q18 2 2 10q9 4 4 12 14 8 24-2zM30 20q12-18 28-10-9 4-4 12-14 8-24-2z" fill="#14533c"/><g fill="#c81d25"><circle cx="26" cy="22" r="5"/><circle cx="35" cy="22" r="5"/><circle cx="30" cy="15" r="5"/></g></svg>
+                    <svg class="absolute -top-5 -right-3 w-20 rotate-12" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20Q18 2 2 10q9 4 4 12 14 8 24-2zM30 20q12-18 28-10-9 4-4 12-14 8-24-2z" fill="#14533c"/><g fill="#c81d25"><circle cx="26" cy="22" r="5"/><circle cx="35" cy="22" r="5"/><circle cx="30" cy="15" r="5"/></g></svg>
+                    <p class="hand text-3xl mt-3">Cara Giulia,</p>
+                    <p id="modal-dedication" class="hand text-2xl leading-snug mt-2"></p>
+
+                    <div class="tag">
+                        <p class="text-xs uppercase tracking-[0.2em] text-crimson-700">Sotto l'albero c'è</p>
+                        <p id="modal-prize-title" class="font-serif text-2xl font-black text-pine-900 mt-1"></p>
+                        <div id="voucher-box" class="mt-3 flex flex-col items-center">
+                            <code id="modal-voucher-code" class="font-mono font-bold text-sm text-pine-900"></code>
+                            <button id="copy-code-btn" type="button" class="mt-1 text-xs underline text-crimson-700 cursor-pointer">Copia il codice</button>
+                            <span id="copy-feedback" class="text-xs text-pine-800 hidden">Copiato!</span>
+                        </div>
+                    </div>
+
+                    <a id="modal-action-link" href="#regalo" target="_blank" rel="noopener noreferrer" class="block mt-4 py-3 rounded-full bg-crimson-600 text-amber-50 font-bold">
+                        <span id="modal-action-btn-text">Scopri il Regalo</span>
+                    </a>
+
+                    <p class="hand text-2xl mt-4 flex items-center justify-center gap-2">Buon Natale <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#c81d25" aria-hidden="true"><path d="M12 21S3 14.5 3 8.5A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg><svg class="w-4 h-4 -rotate-12" viewBox="0 0 24 24" fill="#c81d25" aria-hidden="true"><path d="M12 21S3 14.5 3 8.5A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg></p>
+                </div>
+                <button id="close-modal-btn" type="button" class="mt-4 mx-auto block text-sm text-amber-100/80 underline cursor-pointer">Torna alla ruota</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT COMPLETO: INTRO, RUOTA NATALIZIA, AUDIO, NEVE E CORIANDOLI      -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * =========================================================================
+         * 1. CONFIGURAZIONE PRINCIPALE (MODIFICA QUI QUANDO HAI SCELTO IL REGALO!)
+         * =========================================================================
+         */
+        const DEFAULT_CONFIG = {
+            // Indice dello spicchio su cui la ruota si fermerà SEMPRE (0 = primo elemento)
+            PREMIO_VINCENTE_INDEX: 0,
+
+            // Gli 8 spicchi della ruota (solo testo pulito ed elegante, senza emoji)
+            SPICCHI: [
+                "Regalo non ovvio",            // Indice 0 (Premio Vincente!)
+                "Abbraccio di 8 secondi",      // Indice 1
+                "Cena: paghi tu",       // Indice 2
+                "Massaggio all'ippotalamo",        // Indice 3
+                "Birkin Bag UDIGG",        // Indice 4
+                "Un pugno forte nei reni",        // Indice 5
+                "Lavi i piatti",      // Indice 6
+                "Massaggio con seca"         // Indice 7
+            ],
+
+            // Contenuti della schermata finale quando la ruota si ferma
+            TITOLO_PREMIO_FINALE: "Una domenica tra le nuvole",
+            DEDICA_GIULIA: "Ti porto a fare parapendio. E quando torniamo con i piedi per terra, il resto della domenica è tutto per noi.",
+
+            // Codice voucher o testo da copiare (lascia "" vuoto se non serve)
+            CODICE_VOUCHER: "",
+
+            // Link e testo del pulsante nella modale finale
+            TESTO_PULSANTE_FINALE: "Apri il tuo Regalo",
+            LINK_REGALO_FINALE: "#"
+        };
+
+        // Rimuove eventuali emoji per mantenere la ruota sempre pulita ed elegante
+        function stripEmojis(text) {
+            return String(text || '')
+                .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        const CONFIG = { ...DEFAULT_CONFIG };
+        CONFIG.SPICCHI = CONFIG.SPICCHI.map(s => stripEmojis(s) || "Regalo di Natale");
+
+        // Palette natalizia per gli spicchi
+        const SLICE_STYLES = [
+            { bgInner: '#dc2626', bgOuter: '#881318', text: '#fffbeb', accent: 'rgba(253, 224, 141, 0.16)' }, // Rosso Velluto
+            { bgInner: '#14533c', bgOuter: '#08291d', text: '#fde08d', accent: 'rgba(255, 255, 255, 0.12)' }, // Verde Pino
+            { bgInner: '#fae19d', bgOuter: '#cfa03c', text: '#450a0a', accent: 'rgba(255, 255, 255, 0.24)' }, // Oro Champagne
+            { bgInner: '#7f1d1d', bgOuter: '#450a0a', text: '#fef3c7', accent: 'rgba(253, 224, 141, 0.14)' }  // Borgogna
+        ];
+
+        /**
+         * =========================================================================
+         * 2. GENERATORE STELLE DEL CIELO INVERNALE
+         * =========================================================================
+         */
+        function initStarfield() {
+            const starfield = document.getElementById('starfield');
+            if (!starfield) return;
+            starfield.innerHTML = '';
+            const count = 55;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                const size = Math.random() < 0.25 ? 3 : 2;
+                star.className = 'star-dot absolute rounded-full bg-amber-100';
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 52}%`;
+                star.style.setProperty('--dur', `${2 + Math.random() * 3.5}s`);
+                star.style.setProperty('--delay', `${Math.random() * 3}s`);
+                starfield.appendChild(star);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 3. EFFETTI SONORI NATALIZI SINTETIZZATI (WEB AUDIO API)
+         * =========================================================================
+         */
+        let audioCtx = null;
+        let isMuted = false;
+
+        function ensureAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {
+                // Ignora silenziosamente se bloccato dal browser
+            }
+        }
+
+        function playTickSound() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(780, now);
+                osc.frequency.exponentialRampToValueAtTime(220, now + 0.038);
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            } catch (e) {}
+        }
+
+        function playMagicChime() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const notes = [659.25, 880, 1046.5, 1318.5];
+                notes.forEach((freq, idx) => {
+                    const now = audioCtx.currentTime + idx * 0.09;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.68);
+                });
+            } catch (e) {}
+        }
+
+        function playWinFanfare() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const now = audioCtx.currentTime + idx * 0.11;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.78);
+                });
+            } catch (e) {}
+        }
+
+        /**
+         * =========================================================================
+         * 4. INTRO CINEMATICA (SLITTA DI BABBO NATALE + SCIA DORATA + PACCO REGALO)
+         * =========================================================================
+         */
+        const introScreen = document.getElementById('intro-screen');
+        const mainStage = document.getElementById('main-stage');
+        const introMagicCanvas = document.getElementById('intro-magic-canvas');
+        const introCtx = introMagicCanvas.getContext('2d');
+        const introStoryText = document.getElementById('intro-story-text');
+        const introGiftStage = document.getElementById('intro-gift-stage');
+
+        let introCompleted = false;
+        let introAnimFrame = null;
+        let introStartTime = 0;
+        let stardustParticles = [];
+        let giftRevealedInIntro = false;
+
+        function resizeIntroCanvas() {
+            introMagicCanvas.width = window.innerWidth;
+            introMagicCanvas.height = window.innerHeight;
+        }
+
+        function drawSantaSleigh(ctx2d, x, y, scale, angle) {
+            ctx2d.save();
+            ctx2d.translate(x, y);
+            ctx2d.rotate(angle);
+            ctx2d.scale(scale, scale);
+
+            // Bagliore dorato intorno alla slitta
+            ctx2d.shadowColor = '#fde047';
+            ctx2d.shadowBlur = 18;
+
+            // Slitta (corpo rosso/oro stilizzato)
+            ctx2d.fillStyle = '#dc2626';
+            ctx2d.strokeStyle = '#fde08d';
+            ctx2d.lineWidth = 2;
+            ctx2d.beginPath();
+            ctx2d.moveTo(-42, 6);
+            ctx2d.quadraticCurveTo(-38, 22, -14, 22);
+            ctx2d.lineTo(14, 22);
+            ctx2d.quadraticCurveTo(22, 12, 16, 4);
+            ctx2d.lineTo(-18, 4);
+            ctx2d.quadraticCurveTo(-28, -4, -42, 6);
+            ctx2d.closePath();
+            ctx2d.fill();
+            ctx2d.stroke();
+
+            // Pattini dorati
+            ctx2d.strokeStyle = '#fde047';
+            ctx2d.lineWidth = 2.5;
+            ctx2d.beginPath();
+            ctx2d.moveTo(-44, 27);
+            ctx2d.lineTo(20, 27);
+            ctx2d.quadraticCurveTo(30, 27, 32, 19);
+            ctx2d.stroke();
+
+            // Cappello e sagoma di Babbo Natale
+            ctx2d.fillStyle = '#fffbeb';
+            ctx2d.beginPath();
+            ctx2d.arc(-8, -2, 6, 0, Math.PI * 2);
+            ctx2d.fill();
+            ctx2d.fillStyle = '#b91c1c';
+            ctx2d.beginPath();
+            ctx2d.moveTo(-14, -4);
+            ctx2d.lineTo(-2, -4);
+            ctx2d.lineTo(-16, -15);
+            ctx2d.closePath();
+            ctx2d.fill();
+
+            // Redini dorate verso le renne
+            ctx2d.strokeStyle = 'rgba(253, 224, 141, 0.85)';
+            ctx2d.lineWidth = 1.2;
+            ctx2d.beginPath();
+            ctx2d.moveTo(14, 8);
+            ctx2d.lineTo(88, 2);
+            ctx2d.stroke();
+
+            // Due renne stilizzate in volo
+            [52, 86].forEach((rx, idx) => {
+                const bob = Math.sin(performance.now() * 0.01 + idx) * 2.5;
+                ctx2d.save();
+                ctx2d.translate(rx, bob);
+                ctx2d.fillStyle = '#f5d08a';
+                // Corpo
+                ctx2d.beginPath();
+                ctx2d.ellipse(0, 4, 11, 5, -0.15, 0, Math.PI * 2);
+                ctx2d.fill();
+                // Testa
+                ctx2d.beginPath();
+                ctx2d.arc(11, -3, 4, 0, Math.PI * 2);
+                ctx2d.fill();
+                // Corna
+                ctx2d.strokeStyle = '#fde08d';
+                ctx2d.lineWidth = 1.3;
+                ctx2d.beginPath();
+                ctx2d.moveTo(10, -7);
+                ctx2d.lineTo(8, -14);
+                ctx2d.moveTo(12, -7);
+                ctx2d.lineTo(15, -13);
+                ctx2d.stroke();
+                // Naso rosso brillante sulla renna guida (Rudolph)
+                if (idx === 1) {
+                    ctx2d.fillStyle = '#ef4444';
+                    ctx2d.beginPath();
+                    ctx2d.arc(15, -3, 2.3, 0, Math.PI * 2);
+                    ctx2d.fill();
+                }
+                ctx2d.restore();
+            });
+
+            ctx2d.restore();
+        }
+
+        function runIntroLoop(timestamp) {
+            if (introCompleted) return;
+            if (!introStartTime) introStartTime = timestamp;
+            const elapsed = (timestamp - introStartTime) / 1000;
+
+            const w = introMagicCanvas.width;
+            const h = introMagicCanvas.height;
+            introCtx.clearRect(0, 0, w, h);
+
+            // Fase 1 (0 - 3.6s): La slitta attraversa il cielo da sinistra a destra
+            const flightDuration = 3.6;
+            if (elapsed <= flightDuration + 0.5) {
+                const progress = Math.min(elapsed / flightDuration, 1.15);
+                const sx = -120 + progress * (w + 260);
+                const sy = h * 0.34 - Math.sin(progress * Math.PI) * (h * 0.12);
+                const angle = -Math.cos(progress * Math.PI) * 0.14;
+
+                // Genera polvere di stelle dorata dietro la slitta
+                for (let i = 0; i < 3; i++) {
+                    stardustParticles.push({
+                        x: sx - 35 + (Math.random() - 0.5) * 18,
+                        y: sy + 14 + (Math.random() - 0.5) * 14,
+                        vx: -0.6 - Math.random() * 1.4,
+                        vy: 0.3 + Math.random() * 1.1,
+                        size: 1.5 + Math.random() * 2.8,
+                        alpha: 1,
+                        color: Math.random() > 0.3 ? '#fde047' : '#ffffff'
+                    });
+                }
+
+                drawSantaSleigh(introCtx, sx, sy, w < 500 ? 0.82 : 1.05, angle);
+            }
+
+            // Aggiorna e disegna particelle dorate
+            for (let i = stardustParticles.length - 1; i >= 0; i--) {
+                const p = stardustParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) {
+                    stardustParticles.splice(i, 1);
+                    continue;
+                }
+                introCtx.save();
+                introCtx.globalAlpha = p.alpha;
+                introCtx.fillStyle = p.color;
+                introCtx.shadowColor = '#fde047';
+                introCtx.shadowBlur = 8;
+                introCtx.beginPath();
+                introCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                introCtx.fill();
+                introCtx.restore();
+            }
+
+            // Fase 2 (a 2.3s): Aggiorna testo e mostra il pacco regalo
+            if (elapsed >= 2.2 && !giftRevealedInIntro) {
+                giftRevealedInIntro = true;
+                introStoryText.textContent = "Babbo Natale ha lasciato qualcosa per te...";
+                introGiftStage.classList.remove('opacity-0', 'scale-75', 'pointer-events-none');
+                introGiftStage.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
+            }
+
+            introAnimFrame = requestAnimationFrame(runIntroLoop);
+        }
+
+        function startIntro() {
+            introCompleted = false;
+            window.scrollTo(0, 0);
+            document.body.classList.add('intro-open');
+            introStartTime = 0;
+            giftRevealedInIntro = false;
+            stardustParticles = [];
+
+            introStoryText.textContent = "Nella notte più magica dell'anno...";
+            introGiftStage.classList.add('opacity-0', 'scale-75', 'pointer-events-none');
+            introGiftStage.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+
+            introScreen.style.display = 'flex';
+            introScreen.classList.remove('intro-fade-out');
+            mainStage.classList.add('stage-hidden');
+            mainStage.classList.remove('stage-visible');
+
+            resizeIntroCanvas();
+            if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+            introAnimFrame = requestAnimationFrame(runIntroLoop);
+        }
+
+        function completeIntro(withBurst = false) {
+            if (introCompleted) return;
+            introCompleted = true;
+            document.body.classList.remove('intro-open');
+            if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+
+            if (withBurst) {
+                playMagicChime();
+                launchConfetti();
+            }
+
+            // Rivela subito la schermata della ruota e ridimensiona il suo canvas
+            mainStage.classList.remove('stage-hidden');
+            mainStage.classList.add('stage-visible');
+            resizeWheelCanvas();
+
+            introScreen.classList.add('intro-fade-out');
+            setTimeout(() => {
+                if (introCompleted) {
+                    introScreen.style.display = 'none';
+                }
+            }, 850);
+        }
+
+        /**
+         * =========================================================================
+         * 5. RENDERING RUOTA NATALIZIA ARTIGIANALE (SENZA EMOJI)
+         * =========================================================================
+         */
+        const wheelCanvas = document.getElementById('wheel-canvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-btn');
+        const spinBtnText = document.getElementById('spin-btn-text');
+        const statusHint = document.getElementById('status-hint');
+
+        let currentRotation = 0;
+        let isSpinning = false;
+        let pointerBounceAngle = 0;
+
+        function resizeWheelCanvas() {
+            const wrapper = document.getElementById('wheel-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const logicalSize = Math.max(260, Math.round(rect.width || 340));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            wheelCanvas.width = logicalSize * dpr;
+            wheelCanvas.height = logicalSize * dpr;
+            wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel();
+        }
+
+        function wrapSliceText(context, text, maxWidth) {
+            const words = text.split(' ');
+            if (words.length <= 1) return [text];
+
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                const testLine = currentLine + ' ' + words[i];
+                if (context.measureText(testLine).width <= maxWidth) {
+                    currentLine = testLine;
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines.slice(0, 2);
+        }
+
+        // Fiocco di neve vettoriale elegante (usato per filigrane spicchi e medaglione)
+        function drawVectorSnowflake(context, radius, lineWidth, strokeStyle) {
+            context.save();
+            context.strokeStyle = strokeStyle;
+            context.lineWidth = lineWidth;
+            context.lineCap = 'round';
+            for (let b = 0; b < 6; b++) {
+                context.save();
+                context.rotate((b * Math.PI) / 3);
+                context.beginPath();
+                context.moveTo(0, 0);
+                context.lineTo(0, -radius);
+                context.moveTo(0, -radius * 0.55);
+                context.lineTo(-radius * 0.26, -radius * 0.78);
+                context.moveTo(0, -radius * 0.55);
+                context.lineTo(radius * 0.26, -radius * 0.78);
+                context.stroke();
+                context.restore();
+            }
+            context.restore();
+        }
+
+        // Rametto di agrifoglio vettoriale per il puntatore superiore
+        function drawHollyCluster(context, scale) {
+            context.save();
+            context.scale(scale, scale);
+
+            // Foglia sinistra
+            context.save();
+            context.rotate(-0.45);
+            context.fillStyle = '#0f3d28';
+            context.strokeStyle = '#fde08d';
+            context.lineWidth = 1.1;
+            context.beginPath();
+            context.moveTo(0, 0);
+            context.quadraticCurveTo(-11, -9, -22, -4);
+            context.quadraticCurveTo(-17, 0, -24, 5);
+            context.quadraticCurveTo(-11, 10, 0, 0);
+            context.fill();
+            context.stroke();
+            context.restore();
+
+            // Foglia destra
+            context.save();
+            context.rotate(0.45);
+            context.fillStyle = '#145336';
+            context.strokeStyle = '#fde08d';
+            context.lineWidth = 1.1;
+            context.beginPath();
+            context.moveTo(0, 0);
+            context.quadraticCurveTo(11, -9, 22, -4);
+            context.quadraticCurveTo(17, 0, 24, 5);
+            context.quadraticCurveTo(11, 10, 0, 0);
+            context.fill();
+            context.stroke();
+            context.restore();
+
+            // Tre bacche rosse lucide
+            const berries = [
+                { x: -3.5, y: 2.5, r: 3.4 },
+                { x: 3.5, y: 2.5, r: 3.4 },
+                { x: 0, y: -2.2, r: 3.7 }
+            ];
+            berries.forEach(b => {
+                context.beginPath();
+                context.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                context.fillStyle = '#dc2626';
+                context.fill();
+                context.lineWidth = 0.8;
+                context.strokeStyle = '#fef08a';
+                context.stroke();
+
+                context.beginPath();
+                context.arc(b.x - 1, b.y - 1, 1, 0, Math.PI * 2);
+                context.fillStyle = '#ffffff';
+                context.fill();
+            });
+
+            context.restore();
+        }
+
+        function drawWheel() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const size = wheelCanvas.width / dpr;
+            if (!size || size <= 0) return;
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const outerRadius = size * 0.468;
+            const candyRimRadius = size * 0.445;
+            const wheelRadius = size * 0.402;
+            const nowSec = performance.now() / 1000;
+
+            wheelCtx.clearRect(0, 0, size, size);
+
+            const numSlices = CONFIG.SPICCHI.length;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+
+            // 1. Ghiera esterna d'oro intagliato
+            wheelCtx.save();
+            const rimGrad = wheelCtx.createLinearGradient(0, 0, size, size);
+            rimGrad.addColorStop(0, '#fff3c4');
+            rimGrad.addColorStop(0.35, '#d49b27');
+            rimGrad.addColorStop(0.7, '#8c5e0a');
+            rimGrad.addColorStop(1, '#fde08d');
+
+            wheelCtx.beginPath();
+            wheelCtx.arc(cx, cy, outerRadius, 0, 2 * Math.PI);
+            wheelCtx.fillStyle = rimGrad;
+            wheelCtx.fill();
+            wheelCtx.lineWidth = 2.5;
+            wheelCtx.strokeStyle = '#4a2e03';
+            wheelCtx.stroke();
+            wheelCtx.restore();
+
+            // 2. Anello Candy-Cane natalizio che ruota con gli spicchi
+            wheelCtx.save();
+            wheelCtx.translate(cx, cy);
+            wheelCtx.rotate(currentRotation);
+
+            const candySegments = 32;
+            const candyAngle = (2 * Math.PI) / candySegments;
+            for (let c = 0; c < candySegments; c++) {
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(0, 0);
+                wheelCtx.arc(0, 0, candyRimRadius, c * candyAngle, (c + 1) * candyAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = c % 2 === 0 ? '#b91c1c' : '#fffaf0';
+                wheelCtx.fill();
+            }
+
+            // Sottile anello dorato interno
+            wheelCtx.beginPath();
+            wheelCtx.arc(0, 0, wheelRadius + size * 0.012, 0, 2 * Math.PI);
+            wheelCtx.fillStyle = '#d49b27';
+            wheelCtx.fill();
+
+            // 3. Spicchi natalizi con sfumatura radiale e filigrana fiocco di neve
+            for (let i = 0; i < numSlices; i++) {
+                const startAngle = i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+                const midAngle = startAngle + sliceAngle / 2;
+                const style = SLICE_STYLES[i % SLICE_STYLES.length];
+
+                const sliceGrad = wheelCtx.createRadialGradient(0, 0, wheelRadius * 0.15, 0, 0, wheelRadius);
+                sliceGrad.addColorStop(0, style.bgInner);
+                sliceGrad.addColorStop(1, style.bgOuter);
+
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(0, 0);
+                wheelCtx.arc(0, 0, wheelRadius, startAngle, endAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = sliceGrad;
+                wheelCtx.fill();
+
+                wheelCtx.lineWidth = 1.8;
+                wheelCtx.strokeStyle = 'rgba(253, 224, 141, 0.65)';
+                wheelCtx.stroke();
+
+                // Filigrana fiocco di neve
+                wheelCtx.save();
+                wheelCtx.rotate(midAngle);
+                wheelCtx.translate(wheelRadius * 0.66, 0);
+                drawVectorSnowflake(wheelCtx, wheelRadius * 0.13, 1.3, style.accent);
+                wheelCtx.restore();
+
+                // Testo dello spicchio (rigorosamente senza emoji)
+                wheelCtx.save();
+                wheelCtx.rotate(midAngle);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.textBaseline = 'middle';
+                wheelCtx.fillStyle = style.text;
+
+                const cleanLabel = stripEmojis(CONFIG.SPICCHI[i]);
+                const fontSize = Math.max(11, Math.round(size * 0.033));
+                wheelCtx.font = `700 ${fontSize}px "Playfair Display", Georgia, serif`;
+
+                const maxTextWidth = wheelRadius * 0.62;
+                const lines = wrapSliceText(wheelCtx, cleanLabel, maxTextWidth);
+
+                const textRadius = wheelRadius * 0.88;
+                if (lines.length === 1) {
+                    wheelCtx.fillText(lines[0], textRadius, 0);
+                } else {
+                    const lineHeight = fontSize * 1.18;
+                    wheelCtx.fillText(lines[0], textRadius, -lineHeight / 2);
+                    wheelCtx.fillText(lines[1], textRadius, lineHeight / 2);
+                }
+                wheelCtx.restore();
+            }
+
+            // 4. Pioli dorati lungo il perimetro
+            for (let i = 0; i < numSlices; i++) {
+                const pinAngle = i * sliceAngle;
+                const px = Math.cos(pinAngle) * (wheelRadius + size * 0.006);
+                const py = Math.sin(pinAngle) * (wheelRadius + size * 0.006);
+
+                wheelCtx.beginPath();
+                wheelCtx.arc(px, py, size * 0.011, 0, 2 * Math.PI);
+                wheelCtx.fillStyle = '#fffbeb';
+                wheelCtx.fill();
+                wheelCtx.lineWidth = 1.5;
+                wheelCtx.strokeStyle = '#780c12';
+                wheelCtx.stroke();
+            }
+
+            wheelCtx.restore();
+
+            // 5. 16 micro-lucine natalizie calde intorno alla cornice esterna
+            const bulbCount = 16;
+            const bulbRingRadius = (outerRadius + candyRimRadius) / 2 + size * 0.004;
+            for (let b = 0; b < bulbCount; b++) {
+                const bAngle = (b * 2 * Math.PI) / bulbCount;
+                const bx = cx + Math.cos(bAngle) * bulbRingRadius;
+                const by = cy + Math.sin(bAngle) * bulbRingRadius;
+                const isLit = Math.sin(nowSec * 4.5 + b * 1.3) > -0.15;
+
+                wheelCtx.save();
+                wheelCtx.beginPath();
+                wheelCtx.arc(bx, by, size * 0.0085, 0, 2 * Math.PI);
+                if (isLit) {
+                    wheelCtx.fillStyle = b % 2 === 0 ? '#fef08a' : '#ffffff';
+                    wheelCtx.shadowColor = '#fde047';
+                    wheelCtx.shadowBlur = 9;
+                } else {
+                    wheelCtx.fillStyle = '#92400e';
+                }
+                wheelCtx.fill();
+                wheelCtx.restore();
+            }
+
+            // 6. Ombra interna per profondità 3D
+            wheelCtx.save();
+            const innerShadow = wheelCtx.createRadialGradient(cx, cy, wheelRadius * 0.72, cx, cy, wheelRadius);
+            innerShadow.addColorStop(0, 'rgba(0,0,0,0)');
+            innerShadow.addColorStop(1, 'rgba(0,0,0,0.32)');
+            wheelCtx.beginPath();
+            wheelCtx.arc(cx, cy, wheelRadius, 0, 2 * Math.PI);
+            wheelCtx.fillStyle = innerShadow;
+            wheelCtx.fill();
+            wheelCtx.restore();
+
+            // 7. Mozzo centrale: Medaglione natalizio dorato con fiocco di neve inciso
+            const hubRadius = size * 0.098;
+            wheelCtx.save();
+            wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            wheelCtx.shadowBlur = 10;
+            wheelCtx.beginPath();
+            wheelCtx.arc(cx, cy, hubRadius, 0, 2 * Math.PI);
+            const hubGrad = wheelCtx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, hubRadius);
+            hubGrad.addColorStop(0, '#fffbeb');
+            hubGrad.addColorStop(0.55, '#e5b23c');
+            hubGrad.addColorStop(1, '#7a5208');
+            wheelCtx.fillStyle = hubGrad;
+            wheelCtx.fill();
+            wheelCtx.lineWidth = 3;
+            wheelCtx.strokeStyle = '#ffffff';
+            wheelCtx.stroke();
+
+            wheelCtx.shadowColor = 'transparent';
+            wheelCtx.beginPath();
+            wheelCtx.arc(cx, cy, hubRadius * 0.74, 0, 2 * Math.PI);
+            wheelCtx.fillStyle = '#881318';
+            wheelCtx.fill();
+            wheelCtx.lineWidth = 1.5;
+            wheelCtx.strokeStyle = '#fde08d';
+            wheelCtx.stroke();
+
+            wheelCtx.translate(cx, cy);
+            drawVectorSnowflake(wheelCtx, hubRadius * 0.5, 2, '#fffbeb');
+            wheelCtx.restore();
+
+            // 8. Puntatore d'oro in alto (a ore 12) decorato con agrifoglio
+            wheelCtx.save();
+            const pointerX = cx;
+            const pointerY = cy - outerRadius + 3;
+            wheelCtx.translate(pointerX, pointerY);
+            wheelCtx.rotate(pointerBounceAngle);
+
+            const pWidth = size * 0.078;
+            const pHeight = size * 0.115;
+
+            wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            wheelCtx.shadowBlur = 8;
+            wheelCtx.shadowOffsetY = 4;
+
+            wheelCtx.beginPath();
+            wheelCtx.moveTo(-pWidth / 2, -pHeight * 0.32);
+            wheelCtx.lineTo(pWidth / 2, -pHeight * 0.32);
+            wheelCtx.lineTo(0, pHeight * 0.75);
+            wheelCtx.closePath();
+
+            const ptrGrad = wheelCtx.createLinearGradient(0, -pHeight * 0.32, 0, pHeight * 0.75);
+            ptrGrad.addColorStop(0, '#fef08a');
+            ptrGrad.addColorStop(0.45, '#d49b27');
+            ptrGrad.addColorStop(1, '#991b1b');
+            wheelCtx.fillStyle = ptrGrad;
+            wheelCtx.fill();
+
+            wheelCtx.lineWidth = 2;
+            wheelCtx.strokeStyle = '#fffbeb';
+            wheelCtx.stroke();
+
+            wheelCtx.shadowColor = 'transparent';
+            wheelCtx.translate(0, -pHeight * 0.24);
+            drawHollyCluster(wheelCtx, size / 360);
+
+            wheelCtx.restore();
+        }
+
+        /**
+         * =========================================================================
+         * 6. LOGICA DI ROTAZIONE TRUCCATA (SI FERMA SEMPRE SUL REGALO GIUSTO!)
+         * =========================================================================
+         */
+        function spinWheel() {
+            if (isSpinning) return;
+            ensureAudioContext();
+            isSpinning = true;
+            spinBtn.disabled = true;
+            spinBtnText.textContent = 'IN CORSO...';
+            statusHint.textContent = 'Incrocia le dita...';
+
+            const numSlices = CONFIG.SPICCHI.length;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+            const winIdx = Math.min(Math.max(0, CONFIG.PREMIO_VINCENTE_INDEX), numSlices - 1);
+
+            // L'indicatore in alto si trova a -Math.PI / 2 (ore 12)
+            // Leggero scostamento casuale interno allo spicchio (-25% .. +25%) per realismo
+            const naturalJitter = (Math.random() - 0.5) * (sliceAngle * 0.5);
+            const targetAngleBase = -Math.PI / 2 - (winIdx + 0.5) * sliceAngle + naturalJitter;
+
+            const currentNormalized = ((currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            const targetNormalized = ((targetAngleBase % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            let delta = targetNormalized - currentNormalized;
+            if (delta <= 0) delta += 2 * Math.PI;
+
+            // 6 o 7 giri completi prima di fermarsi
+            const extraSpins = (6 + Math.floor(Math.random() * 2)) * 2 * Math.PI;
+            const startRotation = currentRotation;
+            const totalRotation = extraSpins + delta;
+            const duration = 5600;
+            const startTime = performance.now();
+
+            let lastPegIndex = Math.floor(startRotation / sliceAngle);
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Decelerazione quintica fluida
+                const eased = 1 - Math.pow(1 - progress, 5);
+
+                currentRotation = startRotation + totalRotation * eased;
+
+                // Scatto meccanico dei pioli contro il puntatore
+                const currentPegIndex = Math.floor(currentRotation / sliceAngle);
+                if (currentPegIndex !== lastPegIndex) {
+                    lastPegIndex = currentPegIndex;
+                    playTickSound();
+                    pointerBounceAngle = -0.32;
+                }
+                pointerBounceAngle *= 0.82;
+
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    pointerBounceAngle = 0;
+                    drawWheel();
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    spinBtnText.textContent = 'GIRA DI NUOVO';
+                    statusHint.textContent = 'Sorpresa svelata!';
+
+                    setTimeout(() => {
+                        showWinModal();
+                    }, 380);
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        /**
+         * =========================================================================
+         * 7. MODALE VITTORIA & PANNELLO SEGRETO ADMIN
+         * =========================================================================
+         */
+        const winModal = document.getElementById('win-modal');
+        const modalPrizeTitle = document.getElementById('modal-prize-title');
+        const modalDedication = document.getElementById('modal-dedication');
+        const voucherBox = document.getElementById('voucher-box');
+        const modalVoucherCode = document.getElementById('modal-voucher-code');
+        const modalActionLink = document.getElementById('modal-action-link');
+        const modalActionBtnText = document.getElementById('modal-action-btn-text');
+
+        function showWinModal() {
+            const winIdx = Math.min(Math.max(0, CONFIG.PREMIO_VINCENTE_INDEX), CONFIG.SPICCHI.length - 1);
+            modalPrizeTitle.textContent = CONFIG.TITOLO_PREMIO_FINALE || CONFIG.SPICCHI[winIdx];
+            modalDedication.textContent = CONFIG.DEDICA_GIULIA;
+
+            if (CONFIG.CODICE_VOUCHER && CONFIG.CODICE_VOUCHER.trim() !== '') {
+                voucherBox.classList.remove('hidden');
+                modalVoucherCode.textContent = CONFIG.CODICE_VOUCHER.trim();
+            } else {
+                voucherBox.classList.add('hidden');
+            }
+
+            if (CONFIG.LINK_REGALO_FINALE && CONFIG.LINK_REGALO_FINALE !== '#') {
+                modalActionLink.classList.remove('hidden');
+                modalActionLink.href = CONFIG.LINK_REGALO_FINALE;
+                modalActionBtnText.textContent = CONFIG.TESTO_PULSANTE_FINALE || 'Scopri il Regalo';
+            } else {
+                modalActionLink.classList.add('hidden');
+            }
+
+            winModal.classList.remove('hidden');
+            winModal.scrollTop = 0;
+            envelope.classList.remove('hidden');
+            letter.classList.add('hidden');
+            heartsRain.innerHTML = '';
+
+            playMagicChime();
+        }
+
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const heartsRain = document.getElementById('hearts-rain');
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.add('hidden');
+            letter.classList.remove('hidden');
+            for (let i = 0; i < 18; i++) {
+                const h = document.createElement('span');
+                const size = 10 + Math.random() * 14;
+                h.className = 'heart-fall';
+                h.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${i % 3 ? '#ef4444' : '#f9a8b4'}"><path d="M12 21S3 14.5 3 8.5A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.500C21 14.500 12 21 12 21z"/></svg>`;
+                h.style.left = Math.random() * 96 + '%';
+                h.style.setProperty('--t', 5 + Math.random() * 4 + 's');
+                h.style.setProperty('--d', Math.random() * 4 + 's');
+                h.style.setProperty('--r', (Math.random() - 0.5) * 90 + 'deg');
+                heartsRain.appendChild(h);
+            }
+            playWinFanfare();
+            launchConfetti();
+        });
+
+        function closeWinModal() {
+            winModal.classList.add('hidden');
+            heartsRain.innerHTML = '';
+        }
+
+        // Copia codice negli appunti (compatibile iFrame)
+        document.getElementById('copy-code-btn').addEventListener('click', () => {
+            const codeText = modalVoucherCode.textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = codeText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const fb = document.getElementById('copy-feedback');
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 2200);
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+        });
+
+        /**
+         * =========================================================================
+         * 8. NEVICATA INVERNALE & CORIANDOLI DORATI/ROSSI
+         * =========================================================================
+         */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function initSnow() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            const count = Math.min(110, Math.floor(window.innerWidth / 7));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.8 + 1,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: (Math.random() - 0.5) * 0.4,
+                swayFreq: Math.random() * 0.02 + 0.005,
+                opacity: Math.random() * 0.65 + 0.25
+            }));
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowflakes.forEach(f => {
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.y * f.swayFreq) * 0.35;
+
+                if (f.y > snowCanvas.height) {
+                    f.y = -6;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
+
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                snowCtx.fill();
+            });
+
+            // Aggiorna delicatamente le lucine natalizie sulla cornice quando la ruota è visibile e ferma
+            if (!isSpinning && introCompleted) {
+                drawWheel();
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        // Coriandoli festivi
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            const colors = ['#fde047', '#f59e0b', '#dc2626', '#ffffff', '#10b981'];
+            confettiPieces = Array.from({ length: 120 }, () => ({
+                x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+                y: confettiCanvas.height * 0.45,
+                vx: (Math.random() - 0.5) * 14,
+                vy: -Math.random() * 14 - 4,
+                w: Math.random() * 8 + 5,
+                h: Math.random() * 5 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.25
+            }));
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let active = 0;
+            confettiPieces.forEach(p => {
+                p.vy += 0.32;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                if (p.y < confettiCanvas.height + 20) {
+                    active++;
+                    confettiCtx.save();
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate(p.rot);
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    confettiCtx.restore();
+                }
+            });
+            if (active > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 9. EVENT LISTENERS & INIZIALIZZAZIONE
+         * =========================================================================
+         */
+        document.getElementById('open-gift-box-btn').addEventListener('click', () => completeIntro(true));
+        document.getElementById('open-surprise-btn').addEventListener('click', () => completeIntro(true));
+        document.getElementById('skip-intro-btn').addEventListener('click', () => completeIntro(false));
+        document.getElementById('replay-intro-btn').addEventListener('click', () => {
+            if (!isSpinning) startIntro();
+        });
+
+        spinBtn.addEventListener('click', spinWheel);
+        wheelCanvas.addEventListener('click', spinWheel);
+        document.getElementById('close-modal-btn').addEventListener('click', closeWinModal);
+
+        document.getElementById('mute-btn').addEventListener('click', () => {
+            isMuted = !isMuted;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+        });
+
+        const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('shown');
+        }), { threshold: 0.2 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        let lastWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            resizeIntroCanvas();
+            resizeWheelCanvas();
+            if (window.innerWidth !== lastWidth) {
+                lastWidth = window.innerWidth;
+                initSnow();
+            } else {
+                snowCanvas.height = window.innerHeight;
+            }
+        });
+
+        window.addEventListener('load', () => {
+            initStarfield();
+            initSnow();
+            animateSnow();
+            resizeWheelCanvas();
+            startIntro();
+        });
+    </script>
+</body>
+</html>
