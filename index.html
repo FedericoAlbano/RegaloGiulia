@@ -196,6 +196,15 @@
         .heart-fall { position:absolute; bottom:-30px; animation:heart-up var(--t) linear var(--d) infinite; opacity:0; }
         @keyframes heart-up { 10% { opacity:.85; } 100% { transform:translateY(-105vh) rotate(var(--r)); opacity:0; } }
 
+        .scratch canvas { touch-action: none; cursor: pointer; transition: opacity .6s ease; }
+        .scratch canvas.done { opacity: 0; pointer-events: none; }
+
+        /* Cornice da biglietto di Natale attorno alle foto */
+        .scratch { border: 7px solid transparent; background: linear-gradient(#081a14, #081a14) padding-box,
+            repeating-linear-gradient(45deg, #c81d25 0 10px, #fff7e6 10px 20px) border-box; box-shadow: 0 0 18px rgba(253, 224, 141, .45); }
+        .snow-bit { position: fixed; z-index: 40; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #bcd6ee; pointer-events: none; animation: snow-fall .8s ease-in forwards; }
+        @keyframes snow-fall { to { translate: var(--x) var(--y); opacity: 0; } }
+
         /* Canvas livelli */
         #snow-canvas {
             position: fixed;
@@ -400,30 +409,33 @@
                 <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Ciao Giulia.</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Potevo consegnarti un pacchetto come le persone normali. Ma ormai è tardi per tirarsi indietro.</p><p class="reveal text-sm font-bold tracking-[0.2em] uppercase text-gold-300 animate-float">Scorri ↓</p>
             </section>
             <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
-                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Prove raccolte finora</h2><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs -rotate-2">
-                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Gratta e scopri</h2>
+                <p class="reveal text-base text-amber-50">Spala la neve col dito. Tre foto, nessun premio in denaro.</p>
+                <figure class="reveal glass-card rounded-3xl p-3 w-full max-w-[270px]">
+                    <div class="scratch aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
                         <span>La vostra foto 1</span>
                         <img src="foto1.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                        <canvas class="absolute inset-0 w-full h-full"></canvas>
                     </div>
-                    <figcaption class="font-serif text-lg pt-3 pb-1">Qui sembravamo persone serie.</figcaption>
-                </figure><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs rotate-2">
-                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                    <figcaption class="font-serif text-lg pt-3 pb-1">Niente male.</figcaption>
+                </figure>
+                <figure class="reveal glass-card rounded-3xl p-3 w-full max-w-[270px]">
+                    <div class="scratch aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
                         <span>La vostra foto 2</span>
                         <img src="foto2.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                        <canvas class="absolute inset-0 w-full h-full"></canvas>
                     </div>
-                    <figcaption class="font-serif text-lg pt-3 pb-1">Qui decisamente meno.</figcaption>
-                </figure><figure class="reveal glass-card rounded-3xl p-3 w-full max-w-xs -rotate-2">
-                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
+                    <figcaption class="font-serif text-lg pt-3 pb-1">Questa è da tenere.</figcaption>
+                </figure>
+                <figure class="reveal glass-card rounded-3xl p-3 w-full max-w-[270px]">
+                    <div class="scratch aspect-[4/5] rounded-2xl overflow-hidden bg-pine-950 flex items-center justify-center text-gold-300/80 text-sm relative">
                         <span>La vostra foto 3</span>
                         <img src="foto3.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                        <canvas class="absolute inset-0 w-full h-full"></canvas>
                     </div>
-                    <figcaption class="font-serif text-lg pt-3 pb-1">E questa mi piace e basta.</figcaption>
+                    <figcaption class="font-serif text-lg pt-3 pb-1">La mia preferita.</figcaption>
                 </figure>
-            </section>
-            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
-                <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Tre cose che ho notato</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Ridi anche quando la mia battuta non lo merita.</p><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Hai un talento per scegliere cosa mangiare. Dopo venti minuti.</p><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Con te il tempo passa in fretta. Questa è seria.</p>
-            </section>
-            <section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
+            </section><section class="min-h-[88dvh] w-full max-w-lg mx-auto px-6 py-10 flex flex-col items-center justify-center gap-8 text-center">
                 <h2 class="reveal font-serif text-3xl font-black text-gold-gradient">Un indizio</h2><p class="reveal glass-card rounded-2xl px-5 py-4 w-full max-w-xs text-base">Tieniti libera una domenica. E porta scarpe comode.</p>
             </section>
             </div>
@@ -608,6 +620,15 @@
         let audioCtx = null;
         let isMuted = false;
 
+        // Canzone di sottofondo: il file musica.mp3 va nella stessa cartella di index.html
+        const music = new Audio('musica.mp3');
+        music.loop = true;
+        music.volume = 0.35;
+        // I telefoni fanno partire l'audio solo dopo un tocco
+        const startMusic = () => { if (!isMuted && music.paused) music.play().catch(() => {}); };
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchend', startMusic);
+
         function ensureAudioContext() {
             try {
                 if (!audioCtx) {
@@ -641,6 +662,40 @@
                 gain.connect(audioCtx.destination);
                 osc.start(now);
                 osc.stop(now + 0.045);
+            } catch (e) {}
+        }
+
+        // Scricchiolio della neve, generato dal browser (nessun file da aggiungere)
+        let lastCrunch = 0;
+        function playSnowCrunch() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (now - lastCrunch < 0.09) return;
+                lastCrunch = now;
+                const length = Math.floor(audioCtx.sampleRate * 0.13);
+                const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                let grain = 0;
+                for (let i = 0; i < length; i++) {
+                    // granelli a caso, per il "crunch"
+                    if (i % 90 === 0) grain = Math.random() ** 2;
+                    data[i] = (Math.random() * 2 - 1) * grain * Math.sin(Math.PI * i / length);
+                }
+                const source = audioCtx.createBufferSource();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+                source.buffer = buffer;
+                filter.type = 'bandpass';
+                filter.frequency.value = 1400 + Math.random() * 900;
+                filter.Q.value = 0.7;
+                gain.gain.value = 0.7;
+                source.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                source.start(now);
             } catch (e) {}
         }
 
@@ -1548,6 +1603,7 @@
 
         document.getElementById('mute-btn').addEventListener('click', () => {
             isMuted = !isMuted;
+            if (isMuted) music.pause(); else startMusic();
             document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
             document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
         });
@@ -1569,7 +1625,121 @@
             }
         });
 
+        function initScratchCards() {
+            document.querySelectorAll('.scratch canvas').forEach(canvas => {
+                const w = canvas.width = 270, h = canvas.height = 338;
+                const ctx = canvas.getContext('2d');
+
+                // Copertura: cumuli di neve soffice
+                ctx.fillStyle = '#dbe9f6';
+                ctx.fillRect(0, 0, w, h);
+                const blob = (x, y, r, color) => {
+                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+                    g.addColorStop(0, color);
+                    g.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                };
+                for (let i = 0; i < 90; i++) {
+                    const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 34;
+                    blob(x + 5, y + 9, r, 'rgba(120,160,205,0.35)');
+                    blob(x, y, r, 'rgba(255,255,255,0.95)');
+                }
+                // Grana e brillantini
+                for (let i = 0; i < 2600; i++) {
+                    ctx.fillStyle = i % 3 ? '#ffffff' : '#b7cde6';
+                    ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+                }
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#ffffff';
+                for (let i = 0; i < 16; i++) {
+                    ctx.font = `${12 + Math.random() * 18}px serif`;
+                    ctx.shadowColor = '#6f9cc9';
+                    ctx.shadowBlur = 5;
+                    ctx.fillText('❄', Math.random() * w, Math.random() * h);
+                }
+                ctx.shadowBlur = 0;
+                // Scritta come tracciata col dito nella neve
+                ctx.font = 'bold 30px Georgia, serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText('Spala la neve', w / 2 + 1, h / 2 + 2);
+                ctx.fillStyle = '#a3172b';
+                ctx.fillText('Spala la neve', w / 2, h / 2);
+                ctx.font = '22px serif';
+                ctx.fillText('🎄  ❤  🎄', w / 2, h / 2 + 38);
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = '#000';
+                let last = null;
+                let lastPuff = 0;
+
+                // Pezzetti di neve che cadono mentre si gratta
+                const puff = e => {
+                    if (e.timeStamp - lastPuff < 40) return;
+                    lastPuff = e.timeStamp;
+                    for (let i = 0; i < 4; i++) {
+                        const bit = document.createElement('span');
+                        const size = 3 + Math.random() * 7;
+                        bit.className = 'snow-bit';
+                        bit.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;--x:${(Math.random() - 0.5) * 90}px;--y:${40 + Math.random() * 80}px`;
+                        document.body.appendChild(bit);
+                        setTimeout(() => bit.remove(), 800);
+                    }
+                };
+
+                const point = e => {
+                    const r = canvas.getBoundingClientRect();
+                    return { x: (e.clientX - r.left) * w / r.width, y: (e.clientY - r.top) * h / r.height };
+                };
+                const scratch = e => {
+                    const p = point(e);
+                    const steps = Math.ceil(Math.hypot(p.x - last.x, p.y - last.y) / 6) || 1;
+                    for (let i = 1; i <= steps; i++) {
+                        const x = last.x + (p.x - last.x) * i / steps;
+                        const y = last.y + (p.y - last.y) * i / steps;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 19, 0, Math.PI * 2);
+                        ctx.fill();
+                        for (let j = 0; j < 5; j++) {
+                            const a = Math.random() * Math.PI * 2;
+                            ctx.beginPath();
+                            ctx.arc(x + Math.cos(a) * 20, y + Math.sin(a) * 20, 2 + Math.random() * 6, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    last = p;
+                    puff(e);
+                    playSnowCrunch();
+                };
+                const stop = () => {
+                    if (!last) return;
+                    last = null;
+                    // Quando è grattata quasi metà, la foto si scopre tutta
+                    const data = ctx.getImageData(0, 0, w, h).data;
+                    let clear = 0;
+                    for (let i = 3; i < data.length; i += 64) if (data[i] === 0) clear++;
+                    if (clear / (data.length / 64) > 0.45) {
+                        canvas.classList.add('done');
+                        playMagicChime();
+                    }
+                };
+
+                canvas.addEventListener('pointerdown', e => {
+                    canvas.setPointerCapture(e.pointerId);
+                    last = point(e);
+                    scratch(e);
+                });
+                canvas.addEventListener('pointermove', e => { if (last) scratch(e); });
+                canvas.addEventListener('pointerup', stop);
+                canvas.addEventListener('pointercancel', stop);
+            });
+        }
+
         window.addEventListener('load', () => {
+            initScratchCards();
             initStarfield();
             initSnow();
             animateSnow();
